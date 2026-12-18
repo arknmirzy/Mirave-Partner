@@ -359,7 +359,12 @@ app.whenReady().then(() => {
   if (state.lang) config.voiceLanguage = state.lang;
   scale = clampScale(state.scale || 1);
   loadCharacter();
-  session.defaultSession.setPermissionRequestHandler((_, permission, done) => done(permission === 'media'));
+  session.defaultSession.setPermissionCheckHandler((_, permission) => (
+    permission === 'media' || permission === 'microphone' || permission === 'audioCapture'
+  ));
+  session.defaultSession.setPermissionRequestHandler((_, permission, done) => (
+    done(permission === 'media' || permission === 'microphone' || permission === 'audioCapture')
+  ));
   startVoice();
   brain.warmup(config);
   // Linux butuh jeda sebelum jendela transparan dibuat.

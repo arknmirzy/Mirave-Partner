@@ -3,6 +3,7 @@ import asyncio
 import io
 import json
 import os
+import re
 import sys
 import threading
 import wave
@@ -251,6 +252,8 @@ class Engine:
 
     def listen(self, samples, rate=16000):
         # Whisper membaca maksimal 30 detik per potongan
+        if len(samples) < int(rate * 0.2):
+            return ""
         texts = []
         asr = self._get_asr()
         with self.asr_lock:
@@ -258,7 +261,10 @@ class Engine:
                 stream = asr.create_stream()
                 stream.accept_waveform(rate, samples[start:start + rate * 29])
                 asr.decode_stream(stream)
-                texts.append(stream.result.text.strip())
+                raw = stream.result.text.strip()
+                cleaned = re.sub(r"\[(?:BLANK_AUDIO|SILENCE|MUSIC|NOISE)\]", "", raw, flags=re.IGNORECASE).strip()
+                if cleaned:
+                    texts.append(cleaned)
         return " ".join(texts).strip()
 
 

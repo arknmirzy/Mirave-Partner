@@ -294,50 +294,62 @@ async function toPcm(blob) {
 }
 
 async function listen() {
-  if (recorder) return recorder.stop();
+  if (recorder) {
+    recorder._manualStop = true;
+    return recorder.stop();
+  }
   if (opening || busy) return;
   opening = true;
   stopSpeaking();
   let stream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
   } catch {
     live.classList.remove('on');
     return say("I can't open the microphone.");
   } finally { opening = false; }
   const chunks = [];
-  const rec = (recorder = new MediaRecorder(stream));
+  const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+  const rec = (recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined));
   const meter = audio.createAnalyser();
   const input_ = audio.createMediaStreamSource(stream);
   input_.connect(meter);
   const data = new Float32Array(meter.fftSize);
   const started = performance.now();
-  let heard = false, quietSince = 0;
+  let heard = false, quietSince = 0, peakRms = 0;
   const watch = setInterval(() => {
     meter.getFloatTimeDomainData(data);
     const rms = Math.sqrt(data.reduce((s, v) => s + v * v, 0) / data.length);
+    if (rms > peakRms) peakRms = rms;
     const now = performance.now();
-    if (rms > 0.025) { heard = true; quietSince = 0; }
+    if (rms > 0.006) { heard = true; quietSince = 0; }
     else if (!quietSince) quietSince = now;
-    if ((heard && quietSince && now - quietSince > 700) || (!heard && now - started > 7000) || now - started > 30000) rec.stop();
+    if ((heard && quietSince && now - quietSince > 900) || (!heard && now - started > 7000) || now - started > 30000) rec.stop();
   }, 80);
-  rec.ondataavailable = e => chunks.push(e.data);
+  rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
   rec.onstop = async () => {
     clearInterval(watch);
     input_.disconnect();
     stream.getTracks().forEach(t => t.stop());
+    const wasManual = Boolean(rec._manualStop);
+    const elapsed = performance.now() - started;
     recorder = null;
     mic.classList.remove('on');
-    if (!heard) { live.classList.remove('on'); return say("I didn't hear anything."); }
+    if (!heard && !(wasManual && elapsed > 400 && peakRms > 0.002)) {
+      live.classList.remove('on');
+      return say("I didn't hear anything.");
+    }
     say('Hold on...', '', true);
     try {
-      const bytes = await toPcm(new Blob(chunks, { type: rec.mimeType }));
-      const text = await api.stt(bytes);
+      const bytes = await toPcm(new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' }));
+      const text = (await api.stt(bytes) || '').trim();
       if (text) ask(text); else say('Sorry, say that again?');
     } catch { say('My voice engine is not ready. Check the terminal.'); }
   };
   await audio.resume();
-  rec.start();
+  rec.start(250);
   mic.classList.add('on');
   avatar.setEmotion('neutral');
   say("I'm listening.", 'Aku dengerin.', true);
