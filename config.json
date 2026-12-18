@@ -1,0 +1,20 @@
+{
+  "model": "gemma3:4b",
+  "ollamaUrl": "http://127.0.0.1:11434",
+
+  "voiceEngine": "auto",
+  "voiceLanguage": "ja",
+
+  "cartesiaKey": "",
+  "cartesiaVoiceJa": "",
+  "cartesiaVoiceEn": "",
+
+  "voicevoxUrl": "http://127.0.0.1:50021",
+  "voicevoxEngine": "",
+
+  "listenLanguage": "en",
+  "whisper": "base",
+  "voicePort": 8765,
+  "idleSeconds": [18, 35],
+  "userName": ""
+}

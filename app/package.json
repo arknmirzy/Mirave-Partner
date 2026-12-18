@@ -1,0 +1,19 @@
+{
+  "name": "mira",
+  "version": "0.2.0",
+  "description": "Teman AI 3D di desktop",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild src/renderer.js --bundle --minify --outfile=dist/renderer.js",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
+    "three": "^0.187.0"
+  },
+  "private": true
+}

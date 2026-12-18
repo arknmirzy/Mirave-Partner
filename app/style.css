@@ -1,0 +1,25 @@
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:"Nunito","Segoe UI",system-ui,sans-serif;user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;cursor:grab}
+#bubble{position:fixed;top:10px;left:clamp(10px,9%,46px);right:clamp(10px,9%,46px);max-height:28%;overflow:auto;padding:10px 14px;border-radius:16px;background:rgb(255 253 252 / .96);color:#332c45;font-size:clamp(11px,3vw,14px);line-height:1.45;box-shadow:0 8px 24px rgb(40 25 70 / .20);opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+#bubble.show{opacity:1;transform:none;pointer-events:auto;user-select:text}
+#bar{position:fixed;bottom:10px;left:clamp(10px,8%,40px);right:clamp(10px,8%,40px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:rgb(30 24 48 / .90);border:1px solid rgb(255 255 255 / .12);opacity:0;transform:translateY(8px);transition:.2s}
+body.near #bar,#bar:focus-within{opacity:1;transform:none}
+#bar input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:inherit;font-size:clamp(11px,3vw,14px);outline:none;padding:0 6px}
+#bar input::placeholder{color:#aaa2c2}
+#bar button{width:32px;height:32px;flex-shrink:0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+#bar button:hover,#bar button:focus-visible{background:#ffffff22}
+#bar button.on{background:#e8638c}
+#bar svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+#bubble p+p{margin-top:5px;padding-top:5px;border-top:1px solid #e6e0ee;font-size:clamp(10px,2.6vw,12.5px);color:#6d6486}
+#rename-box{position:fixed;bottom:56px;left:clamp(10px,8%,40px);right:clamp(10px,8%,40px);display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:16px;background:rgb(30 24 48 / .94);border:1px solid rgb(255 255 255 / .18);box-shadow:0 8px 24px rgb(0 0 0 / .35);z-index:20}
+#rename-box.hidden{display:none}
+#rename-box input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:inherit;font-size:clamp(11px,3vw,13.5px);outline:none;padding:2px 6px}
+#rename-box button{border:0;border-radius:10px;background:#ffffff1f;color:#fff;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
+#rename-box button:hover{background:#ffffff38}
+@media (max-width: 340px){
+  #bubble{padding:7px 10px;border-radius:12px}
+  #bar{padding:4px;gap:2px}
+  #bar button{width:26px;height:26px}
+  #bar svg{width:15px;height:15px}
+}

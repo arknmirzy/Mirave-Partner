@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+__pycache__/
+voice/__pycache__/
+voice/models/
+voice/voicevox_data/
+*.onnx
+*.vvm
+*.wav
+*.log
+.DS_Store
