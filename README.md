@@ -1,68 +1,31 @@
-# Mira
+# Mirave Partner
 
-Teman AI berkarakter anime 3D yang melayang di desktop. Windows dan Linux. Semua proses AI jalan di komputer sendiri.
+Interactive 3D VRM desktop AI companion powered by local LLMs (Ollama) and neural Japanese/English voice synthesis (VOICEVOX Core, Kokoro, Supertonic, and Whisper STT).
 
-## Kebutuhan
-- Node.js 20+, Python 3.10 sampai 3.13, Ollama
-- RAM 8 GB minimal, 16 GB lebih nyaman. GPU tidak wajib.
-- Internet hanya saat pemasangan (unduh beberapa GB)
+## Features
 
-## Pasang dan jalankan
-| | Windows | Linux |
-|---|---|---|
-| Sekali di awal | klik `setup.bat` | `./setup.sh` |
-| Setiap kali | klik `run.bat` | `./run.sh` |
+- 3D VRM Avatar Engine: Smooth 60fps procedural and quaternion SLERP animations, facial expressions, 3D blush effects, reactive hand gestures (love, peace, head tilt), and lip-sync mouth movement driven by live audio.
+- Multi-Character Support: Built-in official VRM characters (Shino, Shibu, Mira, Yuki) with custom VRM model import and character renaming.
+- Local AI Brain: Powered by Ollama (`gemma3:4b` default) with personality-aware responses, mood tracking, real-time clock/date awareness, and natural idle conversation continuity.
+- Neural Voice Synthesis and Recognition: Embedded VOICEVOX Core (lazy VVM loading for low RAM usage), Kokoro TTS, and local Whisper speech-to-text for hands-free voice chat.
+- Customizable Desktop Overlay: Transparent always-on-top window with adjustable character scaling, cross-platform Linux (XWayland) and Windows support, and English settings menu.
 
-## Cara pakai
-- Dekatkan kursor ke Mira untuk memunculkan kolom chat.
-- Tombol mikrofon atau `Ctrl+Alt+M` untuk bicara; berhenti sendiri saat kamu diam.
-- Tombol gelombang: ngobrol terus tanpa klik.
-- Klik kepala atau badan untuk reaksi. Tahan lalu geser untuk memindahkan.
-- Klik kanan (atau ikon tray): ganti karakter, ukuran, lupakan obrolan, keluar.
+## Requirements
 
-## Suara
-Ganti suara langsung dari Mira: tombol pengaturan di kolom chat, atau klik kanan > Voice.
+- Node.js 18+
+- Python 3.10+ (for local voice server)
+- Ollama (`ollama pull gemma3:4b`)
 
-Bawaan (`"voiceEngine": "auto"`): Cartesia kalau ada kunci, kalau tidak VOICEVOX yang sedang berjalan,
-kalau tidak ada juga suara Jepang bawaan (Supertonic). Dengan `voiceLanguage: en` dipakai Kokoro.
-Mira dan Yuki punya suara dan kepribadian berbeda; pilihan suara disimpan per karakter.
-Ubah bawaannya di `app/characters.js`.
+## Quick Start
 
-- **Cartesia (suara Aiko, online):** daftar di https://play.cartesia.ai, buat API key, tempel ke `cartesiaKey`.
-  Teks jawaban dikirim ke server Cartesia. Paket gratis punya kuota bulanan dan untuk pemakaian pribadi.
-  Jangan bagikan `config.json` yang berisi kunci.
-- **VOICEVOX (Jepang, lokal):** pasang dari https://voicevox.hiroshiba.jp dan buka sekali sampai selesai mengunduh mesinnya.
-  Setelah itu aplikasinya tidak perlu dibuka: Mira menyalakan mesinnya sendiri. Kalau tidak ketemu, isi `voicevoxEngine`
-  dengan lokasi file `run` (Linux) atau `run.exe` (Windows).
-  Mira memakai 四国めたん dan Yuki memakai ずんだもん; gayanya berganti mengikuti emosi.
-  Ikuti syarat pakai tiap karakter dan cantumkan kredit (mis. "VOICEVOX:四国めたん") kalau hasilnya dipublikasikan.
-- `voiceLanguage`: `ja` atau `en`.
+Linux / macOS:
+```bash
+./setup.sh
+./run.sh
+```
 
-## Atur (`config.json`, lalu jalankan ulang)
-- `model`: model Ollama. Lebih kecil = lebih cepat, tapi bahasa Jepang dan Indonesianya lebih lemah.
-- `listenLanguage`: bahasa yang kamu ucapkan ke mikrofon (`en`, `id`, atau `ja`).
-- `whisper`: `base` (cepat) atau `small` (lebih akurat).
-- `idleSeconds`: jeda acak sebelum Mira bertingkah sendiri.
-- `userName`: namamu.
-
-## Kalau lambat
-Lihat baris `[waktu]` di terminal: terlihat bagian mana yang lama (mendengar, AI, atau suara).
-`ollama ps` menunjukkan apakah model jalan di GPU atau CPU.
-
-## Karakter sendiri
-Buat di VRoid Studio, ekspor VRM, lalu klik kanan > Karakter > Pilih file VRM.
-
-## Kalau bermasalah
-- Latar hitam di Linux: aktifkan compositor di desktop environment.
-- Ikon tray tidak muncul di GNOME: pasang ekstensi AppIndicator. Klik kanan pada karakter tetap bisa.
-- Tidak ada suara: cek pesan di terminal, lalu `voice/.venv/bin/python voice/server.py --selftest`.
-
-## Lisensi pihak ketiga
-- Model karakter: AvatarSample_A dan AvatarSample_B oleh VRoid Project / pixiv Inc. Bukan CC0; ikuti syarat
-  https://vroid.pixiv.help/hc/en-us/articles/4402614652569 dan jangan dijual ulang.
-- Suara: Supertonic 3 (OpenRAIL-M), Kokoro v1.0 (Apache 2.0), dan Whisper, dijalankan dengan sherpa-onnx.
-
-## Tes ulang
-`node cek.js` untuk otak AI, `voice/.venv/bin/python voice/server.py --selftest` untuk suara.
-
-Mira bicara dalam bahasa Jepang (atau Inggris), balon teksnya Inggris dan Indonesia.
+Windows:
+```bat
+setup.bat
+run.bat
+```
