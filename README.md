@@ -24,8 +24,7 @@ Linux / macOS:
 ./run.sh
 ```
 
-Windows:
+Windows (one-click auto-install & start):
 ```bat
-setup.bat
-run.bat
+start.bat
 ```
